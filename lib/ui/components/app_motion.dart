@@ -45,6 +45,18 @@ Future<T?> showAppDialog<T>({
   );
 }
 
+/// Closes the dialog [dialogContext] belongs to - and only that dialog.
+///
+/// A second close (a double tap, a save result arriving late, a rebuild while
+/// the dialog animates out) is ignored. A plain `Navigator.pop` there would
+/// pop the screen underneath instead and leave the app on a black screen.
+void closeDialog<T extends Object?>(BuildContext dialogContext, [T? result]) {
+  if (!dialogContext.mounted) return;
+  final route = ModalRoute.of(dialogContext);
+  if (route == null || !route.isCurrent) return;
+  Navigator.of(dialogContext).pop<T>(result);
+}
+
 /// Material "fade through" switch used for bottom-navigation tabs and
 /// sub-tabs: the old page fades out, the new one fades in while rising and
 /// growing slightly into place.

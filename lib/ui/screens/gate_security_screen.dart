@@ -478,7 +478,7 @@ class _CheckInVisitorDialogState extends State<CheckInVisitorDialog> {
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => closeDialog(context),
           child: Text(tr('cancel', language)),
         ),
         AppButton.elevated(
@@ -487,7 +487,7 @@ class _CheckInVisitorDialogState extends State<CheckInVisitorDialog> {
           onPressed: () {
             if (_name.text.trim().isNotEmpty && _flat.text.trim().isNotEmpty) {
               widget.onSubmit(_name.text, _phone.text, _flat.text, _selectedPurpose, _vehicle.text, '');
-              Navigator.of(context).pop();
+              closeDialog(context);
             }
           },
           child: Text(tr('submit', language)),
@@ -576,7 +576,7 @@ class _VerifyPasscodeDialogState extends State<VerifyPasscodeDialog> {
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => closeDialog(context),
           child: Text(tr('close', language)),
         ),
         AppButton.elevated(
@@ -587,7 +587,7 @@ class _VerifyPasscodeDialogState extends State<VerifyPasscodeDialog> {
             final log = _verifiedLog;
             if (log != null) {
               vm.checkInVisitor(log.visitorName, log.phone, log.flatNumber, log.purpose, log.vehicleNumber, log.passcode);
-              Navigator.of(context).pop();
+              closeDialog(context);
             } else {
               vm.verifyPasscode(_codeInput.text, onResult: (found) {
                 if (!mounted) return;

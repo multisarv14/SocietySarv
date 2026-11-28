@@ -208,12 +208,12 @@ class _MaintenanceBillingViewState extends State<MaintenanceBillingView> {
         bill: bill,
         society: vm.societyInfo,
         language: vm.language,
-        onDismiss: () => Navigator.of(dialogContext).pop(),
+        onDismiss: () => closeDialog(dialogContext),
         onSave: (month, base, water, sinking, repair, lateFee, dueDate, onError) {
           vm.updateBill(bill, month, base, water, sinking, repair, lateFee, dueDate, onResult: (ok, message) {
             if (ok) {
               vm.showMessage(message);
-              if (dialogContext.mounted) Navigator.of(dialogContext).pop();
+              if (dialogContext.mounted) closeDialog(dialogContext);
             } else {
               onError(message);
             }
@@ -240,7 +240,7 @@ class _MaintenanceBillingViewState extends State<MaintenanceBillingView> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
+            onPressed: () => closeDialog(dialogContext),
             child: Text(tr('cancel', language)),
           ),
           AppButton.filled(
@@ -248,7 +248,7 @@ class _MaintenanceBillingViewState extends State<MaintenanceBillingView> {
             style: _dangerButtonStyle(),
             onPressed: () {
               vm.deleteBill(bill, onResult: (_, message) => vm.showMessage(message));
-              Navigator.of(dialogContext).pop();
+              closeDialog(dialogContext);
             },
             child: Text(_isMr(language) ? 'हटवा' : 'Delete'),
           ),
@@ -263,10 +263,10 @@ class _MaintenanceBillingViewState extends State<MaintenanceBillingView> {
       builder: (dialogContext) => RecordPaymentDialog(
         bill: bill,
         language: vm.language,
-        onDismiss: () => Navigator.of(dialogContext).pop(),
+        onDismiss: () => closeDialog(dialogContext),
         onSubmit: (amount, mode, ref, date, screenshot) {
           vm.recordMaintenancePayment(bill, amount, mode, ref, date, screenshotBase64: screenshot);
-          Navigator.of(dialogContext).pop();
+          closeDialog(dialogContext);
         },
       ),
     );
@@ -275,14 +275,14 @@ class _MaintenanceBillingViewState extends State<MaintenanceBillingView> {
   void _openGenerateBill() {
     showAppDialog<void>(
       context: context,
-      builder: (dialogContext) => GenerateBillDialog(onDismiss: () => Navigator.of(dialogContext).pop()),
+      builder: (dialogContext) => GenerateBillDialog(onDismiss: () => closeDialog(dialogContext)),
     );
   }
 
   void _openBulkCollect() {
     showAppDialog<void>(
       context: context,
-      builder: (dialogContext) => BulkCollectionDialog(onDismiss: () => Navigator.of(dialogContext).pop()),
+      builder: (dialogContext) => BulkCollectionDialog(onDismiss: () => closeDialog(dialogContext)),
     );
   }
 
@@ -307,14 +307,14 @@ class _MaintenanceBillingViewState extends State<MaintenanceBillingView> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
+            onPressed: () => closeDialog(dialogContext),
             child: Text(tr('cancel', language)),
           ),
           AppButton.filled(
             key: const Key('confirm_bulk_bills_btn'),
             style: _tealButtonStyle(),
             onPressed: () {
-              Navigator.of(dialogContext).pop();
+              closeDialog(dialogContext);
               vm.generateMissingBills(onResult: (_, message) => vm.showMessage(message));
             },
             child: Text(_isMr(language) ? 'तयार करा' : 'Generate'),
@@ -747,11 +747,11 @@ class _ReceiptListViewState extends State<ReceiptListView> {
         bill: receipt,
         language: vm.language,
         isEditingReceipt: true,
-        onDismiss: () => Navigator.of(dialogContext).pop(),
+        onDismiss: () => closeDialog(dialogContext),
         onSubmit: (amount, mode, ref, date, screenshot) {
           vm.updateRecordedPayment(receipt, amount, mode, ref, date, screenshot, onResult: (ok, message) {
             vm.showMessage(message);
-            if (ok && dialogContext.mounted) Navigator.of(dialogContext).pop();
+            if (ok && dialogContext.mounted) closeDialog(dialogContext);
           });
         },
       ),
@@ -776,7 +776,7 @@ class _ReceiptListViewState extends State<ReceiptListView> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
+            onPressed: () => closeDialog(dialogContext),
             child: Text(tr('cancel', language)),
           ),
           AppButton.filled(
@@ -784,7 +784,7 @@ class _ReceiptListViewState extends State<ReceiptListView> {
             style: _dangerButtonStyle(),
             onPressed: () {
               vm.deleteReceipt(receipt, onResult: (_, message) => vm.showMessage(message));
-              Navigator.of(dialogContext).pop();
+              closeDialog(dialogContext);
             },
             child: Text(_isMr(language) ? 'रद्द करा' : 'Delete'),
           ),

@@ -30,12 +30,12 @@ class _ResidentPortalScreenState extends State<ResidentPortalScreen> {
       builder: (dialogContext) => GenerateVisitorPasscodeDialog(
         flatNumber: myFlat,
         language: language,
-        onDismiss: () => Navigator.of(dialogContext).pop(),
+        onDismiss: () => closeDialog(dialogContext),
         onSubmit: (name, phone, pur) {
           vm.generateVisitorPasscode(name, phone, myFlat, pur, onGenerated: (code) {
             if (mounted) _showGeneratedPasscode(code, vm.language);
           });
-          Navigator.of(dialogContext).pop();
+          closeDialog(dialogContext);
         },
       ),
     );
@@ -86,7 +86,7 @@ class _ResidentPortalScreenState extends State<ResidentPortalScreen> {
         actions: [
           AppButton.filled(
             style: FilledButton.styleFrom(backgroundColor: AppColors.tealPrimary),
-            onPressed: () => Navigator.of(dialogContext).pop(),
+            onPressed: () => closeDialog(dialogContext),
             child: Text(tr('close', language)),
           ),
         ],
@@ -99,10 +99,10 @@ class _ResidentPortalScreenState extends State<ResidentPortalScreen> {
       context: context,
       builder: (dialogContext) => ChangePinDialog(
         language: language,
-        onDismiss: () => Navigator.of(dialogContext).pop(),
+        onDismiss: () => closeDialog(dialogContext),
         onSubmit: (newPin) {
           vm.updatePin(newPin);
-          Navigator.of(dialogContext).pop();
+          closeDialog(dialogContext);
         },
       ),
     );

@@ -54,9 +54,9 @@ Future<void> showUpiQrPaymentDialog(
       society: society,
       language: language,
       dues: dues,
-      onDismiss: () => Navigator.of(dialogContext).pop(),
+      onDismiss: () => closeDialog(dialogContext),
       onPaymentRecorded: () {
-        Navigator.of(dialogContext).pop();
+        closeDialog(dialogContext);
         onPaymentRecorded();
       },
     ),

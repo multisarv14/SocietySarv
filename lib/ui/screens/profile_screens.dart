@@ -50,9 +50,9 @@ Future<void> showSocietyProfileDialog(BuildContext context, {required VoidCallba
   await showAppDialog<void>(
     context: context,
     builder: (dialogContext) => SocietyProfileDialog(
-      onDismiss: () => Navigator.of(dialogContext).pop(),
+      onDismiss: () => closeDialog(dialogContext),
       onEdit: () {
-        Navigator.of(dialogContext).pop();
+        closeDialog(dialogContext);
         onEdit();
       },
     ),
@@ -789,7 +789,7 @@ Future<void> showUserProfileDialog(BuildContext context) async {
   await showAppDialog<void>(
     context: context,
     builder: (dialogContext) => UserProfileDialog(
-      onDismiss: () => Navigator.of(dialogContext).pop(),
+      onDismiss: () => closeDialog(dialogContext),
       onLogout: () => logout = true,
     ),
   );

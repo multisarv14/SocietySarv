@@ -279,7 +279,7 @@ class _RoleEditorDialogState extends State<_RoleEditorDialog> {
     void done(bool ok, String message) {
       if (ok) {
         vm.showMessage(message);
-        if (mounted) Navigator.of(context).pop();
+        if (mounted) closeDialog(context);
       } else if (mounted) {
         setState(() => _error = message);
       }
@@ -373,7 +373,7 @@ class _RoleEditorDialogState extends State<_RoleEditorDialog> {
             onPressed: () => vm.deleteRole(existing, onResult: done),
             child: Text(tr('delete', language), style: const TextStyle(color: AppColors.statusOverdue)),
           ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('cancel', language))),
+        TextButton(onPressed: () => closeDialog(context), child: Text(tr('cancel', language))),
         AppButton.filled(
           key: const Key('save_role_btn'),
           style: FilledButton.styleFrom(backgroundColor: AppColors.tealPrimary),
@@ -458,7 +458,7 @@ class _ChangeRoleDialogState extends State<_ChangeRoleDialog> {
     void done(bool ok, String message) {
       if (ok) {
         vm.showMessage(message);
-        if (mounted) Navigator.of(context).pop();
+        if (mounted) closeDialog(context);
       } else if (mounted) {
         setState(() => _error = message);
       }
@@ -542,7 +542,7 @@ class _ChangeRoleDialogState extends State<_ChangeRoleDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('cancel', language))),
+        TextButton(onPressed: () => closeDialog(context), child: Text(tr('cancel', language))),
         AppButton.filled(
           key: const Key('change_role_submit'),
           style: FilledButton.styleFrom(backgroundColor: isHandover ? AppColors.warningAmber : AppColors.tealPrimary),

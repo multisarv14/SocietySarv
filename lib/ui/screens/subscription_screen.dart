@@ -453,11 +453,11 @@ class _PlanCard extends StatelessWidget {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(tr('cancel', vm.language))),
+          TextButton(onPressed: () => closeDialog(dialogContext, false), child: Text(tr('cancel', vm.language))),
           FilledButton(
             key: const Key('plan_request_send'),
             style: FilledButton.styleFrom(backgroundColor: AppColors.tealPrimary),
-            onPressed: () => Navigator.of(dialogContext).pop(true),
+            onPressed: () => closeDialog(dialogContext, true),
             child: Text(vm.msg('विनंती पाठवा', 'अनुरोध भेजें', 'Send request')),
           ),
         ],

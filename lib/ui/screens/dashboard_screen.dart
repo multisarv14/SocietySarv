@@ -46,12 +46,12 @@ class DashboardScreen extends StatelessWidget {
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: Text(tr('close', language))),
+            TextButton(onPressed: () => closeDialog(dialogContext), child: Text(tr('close', language))),
             AppButton.filled(
               key: const Key('confirm_export_btn'),
               style: FilledButton.styleFrom(backgroundColor: AppColors.tealPrimary),
               onPressed: () async {
-                Navigator.of(dialogContext).pop();
+                closeDialog(dialogContext);
                 try {
                   await SharePlus.instance.share(ShareParams(text: summaryText));
                 } catch (_) {

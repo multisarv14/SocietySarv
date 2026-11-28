@@ -141,7 +141,7 @@ class _MembersTabState extends State<_MembersTab> {
         content: Text(body, style: theme.textTheme.bodySmall),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
+            onPressed: () => closeDialog(dialogContext),
             child: Text(tr('cancel', language)),
           ),
           AppButton.filled(
@@ -154,7 +154,7 @@ class _MembersTabState extends State<_MembersTab> {
               } else {
                 vm.removeMemberFromUnit(member, onResult: (_, message) => vm.showMessage(message));
               }
-              Navigator.of(dialogContext).pop();
+              closeDialog(dialogContext);
             },
             child: Text(language == AppLanguage.marathi ? 'हटवा' : 'Delete'),
           ),
@@ -498,7 +498,7 @@ class _AddResidentDialogState extends State<AddResidentDialog> {
         rentAgreementBase64: noTenant ? '' : _rentAgreement,
         isOwnerLiving: noTenant,
       ));
-      Navigator.of(context).pop();
+      closeDialog(context);
     } else {
       vm.addResident(
         flatNumber: unitNumber,
@@ -525,7 +525,7 @@ class _AddResidentDialogState extends State<AddResidentDialog> {
         onResult: (ok, message) {
           if (ok) {
             vm.showMessage(message);
-            if (mounted) Navigator.of(context).pop();
+            if (mounted) closeDialog(context);
           } else if (mounted) {
             setState(() => _error = message);
           }
@@ -716,7 +716,7 @@ class _AddResidentDialogState extends State<AddResidentDialog> {
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => closeDialog(context),
           child: Text(tr('cancel', language)),
         ),
         AppButton.filled(
@@ -1174,7 +1174,7 @@ class _StaffDialogState extends State<StaffDialog> {
           TextButton(
             onPressed: () {
               vm.deleteStaff(existing, onResult: (_, message) => vm.showMessage(message));
-              Navigator.of(context).pop();
+              closeDialog(context);
             },
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -1186,7 +1186,7 @@ class _StaffDialogState extends State<StaffDialog> {
             ),
           ),
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => closeDialog(context),
           child: Text(tr('cancel', language)),
         ),
         AppButton.filled(
@@ -1207,7 +1207,7 @@ class _StaffDialogState extends State<StaffDialog> {
               onResult: (ok, message) {
                 if (ok) {
                   vm.showMessage(message);
-                  if (mounted) Navigator.of(context).pop();
+                  if (mounted) closeDialog(context);
                 } else if (mounted) {
                   setState(() => _error = message);
                 }

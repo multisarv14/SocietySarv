@@ -168,7 +168,7 @@ class _AuthScreenState extends State<AuthScreen> {
           chairman: pending.chairman,
           body: vm.registrationConfirmationText(pending.society, pending.chairman),
           language: vm.language,
-          onContinue: () => Navigator.of(dialogContext).pop(),
+          onContinue: () => closeDialog(dialogContext),
         ),
       );
       // Dismissing the dialog is the same as Continue.
@@ -582,7 +582,7 @@ class _ForgotPinDialogState extends State<ForgotPinDialog> {
 
   void _close() {
     PhoneOtpManager.reset();
-    Navigator.of(context).pop();
+    closeDialog(context);
   }
 
   void _onPrimary(SocietyViewModel vm) {
@@ -1850,11 +1850,11 @@ class _WingRowState extends State<_WingRow> {
             style: tt.bodySmall,
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: const Text('Cancel')),
+            TextButton(onPressed: () => closeDialog(dialogContext, false), child: const Text('Cancel')),
             AppButton.filled(
               key: Key('confirm_delete_wing_$wing'),
               style: FilledButton.styleFrom(backgroundColor: cs.error),
-              onPressed: () => Navigator.of(dialogContext).pop(true),
+              onPressed: () => closeDialog(dialogContext, true),
               child: Text(unitCount > 0 ? 'Delete Wing & Units' : 'Remove'),
             ),
           ],

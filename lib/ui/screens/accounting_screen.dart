@@ -300,11 +300,11 @@ class BalanceSheetView extends StatelessWidget {
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: Text(tr('close', language))),
+            TextButton(onPressed: () => closeDialog(dialogContext), child: Text(tr('close', language))),
             AppButton.filled(
               style: FilledButton.styleFrom(backgroundColor: AppColors.tealPrimary),
               onPressed: () async {
-                Navigator.of(dialogContext).pop();
+                closeDialog(dialogContext);
                 try {
                   await SharePlus.instance.share(
                     ShareParams(text: exportText, subject: tr('balance_sheet_title', language)),
@@ -868,7 +868,7 @@ class _MemberLedgerDetailDialogState extends State<MemberLedgerDetailDialog> {
             key: Key('ledger_row_${bill.billMonth}'),
             onTap: () {
               if (bill.amountPaid > 0) {
-                Navigator.of(context).pop();
+                closeDialog(context);
                 widget.onOpenReceipt(bill);
               }
             },
@@ -998,7 +998,7 @@ class _MemberLedgerDetailDialogState extends State<MemberLedgerDetailDialog> {
       actions: [
         AppButton.filled(
           style: FilledButton.styleFrom(backgroundColor: AppColors.tealPrimary),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => closeDialog(context),
           child: Text(tr('close', language)),
         ),
       ],
@@ -1105,13 +1105,13 @@ class ExpenseJournalView extends StatelessWidget {
             style: textTheme.bodySmall,
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: Text(tr('cancel', language))),
+            TextButton(onPressed: () => closeDialog(dialogContext), child: Text(tr('cancel', language))),
             AppButton.filled(
               key: const Key('confirm_delete_expense_btn'),
               style: FilledButton.styleFrom(backgroundColor: AppColors.statusOverdue),
               onPressed: () {
                 viewModel.deleteExpense(expense, onResult: (_, message) => viewModel.showMessage(message));
-                Navigator.of(dialogContext).pop();
+                closeDialog(dialogContext);
               },
               child: Text(language == AppLanguage.marathi ? 'हटवा' : 'Delete'),
             ),
@@ -1563,7 +1563,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('cancel', language))),
+        TextButton(onPressed: () => closeDialog(context), child: Text(tr('cancel', language))),
         AppButton.filled(
           key: const Key('submit_expense_btn'),
           style: FilledButton.styleFrom(backgroundColor: AppColors.tealPrimary),
@@ -1588,7 +1588,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
                     _selectedMode,
                     _notes.text,
                   );
-                  Navigator.of(context).pop();
+                  closeDialog(context);
                 }
               : null,
           child: Text(tr('submit', language)),
@@ -1701,7 +1701,7 @@ class _AddNonFeeRevenueDialogState extends State<AddNonFeeRevenueDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('cancel', language))),
+        TextButton(onPressed: () => closeDialog(context), child: Text(tr('cancel', language))),
         AppButton.filled(
           key: const Key('submit_non_fee_btn'),
           style: FilledButton.styleFrom(backgroundColor: AppColors.tealPrimary),
@@ -1718,7 +1718,7 @@ class _AddNonFeeRevenueDialogState extends State<AddNonFeeRevenueDialog> {
                 _selectedMode,
                 _notes.text,
               );
-              Navigator.of(context).pop();
+              closeDialog(context);
             }
           },
           child: Text(tr('submit', language)),

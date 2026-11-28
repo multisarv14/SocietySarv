@@ -308,7 +308,7 @@ class _HelpdeskViewState extends State<HelpdeskView> {
         content: Text(complaint.description, style: theme.textTheme.bodySmall),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
+            onPressed: () => closeDialog(dialogContext),
             child: Text(tr('cancel', language)),
           ),
           AppButton.elevated(
@@ -317,7 +317,7 @@ class _HelpdeskViewState extends State<HelpdeskView> {
             onPressed: () {
               final vm = dialogContext.read<SocietyViewModel>();
               vm.deleteMyComplaint(complaint, onResult: (_, message) => vm.showMessage(message));
-              Navigator.of(dialogContext).pop();
+              closeDialog(dialogContext);
             },
             child: Text(language == AppLanguage.marathi ? 'मागे घ्या' : 'Withdraw'),
           ),
@@ -845,13 +845,13 @@ class _PostNoticeDialogState extends State<PostNoticeDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('cancel', language))),
+        TextButton(onPressed: () => closeDialog(context), child: Text(tr('cancel', language))),
         AppButton.elevated(
           style: _filledStyle(AppColors.tealPrimary, radius: 20),
           onPressed: () {
             if (_title.text.trim().isNotEmpty && _content.text.trim().isNotEmpty) {
               widget.onSubmit(_title.text, _content.text, _isPinned, _selectedCat);
-              Navigator.of(context).pop();
+              closeDialog(context);
             }
           },
           child: Text(tr('submit', language)),
@@ -888,7 +888,7 @@ class _EditComplaintDialogState extends State<EditComplaintDialog> {
     vm.editMyComplaint(widget.complaint, _selectedCat, _desc.text, onResult: (ok, message) {
       if (ok) {
         vm.showMessage(message);
-        if (mounted) Navigator.of(context).pop();
+        if (mounted) closeDialog(context);
       } else if (mounted) {
         setState(() => _error = message);
       }
@@ -950,7 +950,7 @@ class _EditComplaintDialogState extends State<EditComplaintDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('cancel', language))),
+        TextButton(onPressed: () => closeDialog(context), child: Text(tr('cancel', language))),
         AppButton.elevated(
           key: const Key('save_complaint_btn'),
           style: _filledStyle(AppColors.tealPrimary, radius: 20),
@@ -1076,13 +1076,13 @@ class _FileComplaintDialogState extends State<FileComplaintDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('cancel', language))),
+        TextButton(onPressed: () => closeDialog(context), child: Text(tr('cancel', language))),
         AppButton.elevated(
           style: _filledStyle(AppColors.tealPrimary, radius: 20),
           onPressed: () {
             if (_desc.text.trim().isNotEmpty) {
               widget.onSubmit(_selectedCat, _desc.text, _flat, name);
-              Navigator.of(context).pop();
+              closeDialog(context);
             }
           },
           child: Text(tr('submit', language)),
@@ -1177,7 +1177,7 @@ class _EmergencyContactDialogState extends State<EmergencyContactDialog> {
       category: category.isEmpty ? 'Society' : category,
       isActive: _isActive,
     ));
-    Navigator.of(context).pop();
+    closeDialog(context);
   }
 
   @override
@@ -1274,11 +1274,11 @@ class _EmergencyContactDialogState extends State<EmergencyContactDialog> {
           TextButton(
             onPressed: () {
               widget.onDelete!();
-              Navigator.of(context).pop();
+              closeDialog(context);
             },
             child: Text(tr('delete', language), style: const TextStyle(color: AppColors.statusOverdue)),
           ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('cancel', language))),
+        TextButton(onPressed: () => closeDialog(context), child: Text(tr('cancel', language))),
         AppButton.elevated(
           key: const Key('save_emergency_contact_btn'),
           style: _filledStyle(AppColors.tealPrimary, radius: 20),

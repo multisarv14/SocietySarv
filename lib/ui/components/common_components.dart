@@ -572,7 +572,7 @@ Future<void> showReceiptDialog(
       bill: bill,
       society: society,
       language: language,
-      onDismiss: () => Navigator.of(dialogContext).pop(),
+      onDismiss: () => closeDialog(dialogContext),
     ),
   );
 }
